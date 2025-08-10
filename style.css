@@ -1,0 +1,413 @@
+/* Estilos Generales y Reseteo */
+:root {
+    --psa-blue-dark: #002c5c;
+    --psa-blue-medium: #0056b3;
+    --psa-blue-light: #e6f2ff;
+    --psa-white: #ffffff;
+    --psa-gray: #f2f2f2;
+    --button-dark-gray: #333333; /* Color específico para botones */
+    --text-color: #333333;
+    --border-color: #cccccc;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Open Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; /* Simular tipografía argentina.gob.ar */
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--psa-gray);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: var(--psa-white);
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Header principal del formulario */
+.main-header {
+    background-color: var(--psa-blue-dark);
+    color: var(--psa-white);
+    padding: 20px 0;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.header-psa-shield {
+    height: 60px; /* Ajusta el tamaño según sea necesario */
+    width: auto;
+}
+
+.main-header h1 {
+    font-size: 2.2em;
+    font-weight: 600;
+}
+
+/* Estilos de Botones */
+.btn-primary {
+    background-color: var(--button-dark-gray);
+    color: var(--psa-white);
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+    text-decoration: none; /* En caso de que se use en enlaces */
+    display: inline-block;
+    text-align: center;
+}
+
+.btn-primary:hover {
+    background-color: #555555; /* Un poco más claro al pasar el mouse */
+}
+
+/* Estilos de Formulario y Campos */
+.form-section {
+    margin-bottom: 30px;
+    padding: 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background-color: var(--psa-gray);
+}
+
+.form-section h2 {
+    color: var(--psa-blue-dark);
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--psa-blue-medium);
+    padding-bottom: 10px;
+    font-size: 1.5em;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: var(--psa-blue-dark);
+}
+
+.form-group input[type="text"],
+.form-group input[type="password"],
+.form-group input[type="email"],
+.form-group input[type="number"],
+.form-group input[type="date"],
+.form-group input[type="time"],
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 1em;
+    font-family: inherit;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-group select {
+    appearance: none; /* Elimina estilos por defecto en algunos navegadores */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%204%205%22%3E%3Cpath%20fill%3D%22%23333%22%20d%3D%22M2%200L0%202h4zm0%205L0%203h4z%22%2F%3E%3C%2Fsvg%3E');
+    background-repeat: no-repeat;
+    background-position: right 0.7em top 50%, 0 0;
+    background-size: 0.65em auto, 100%;
+}
+
+.full-width {
+    grid-column: 1 / -1; /* Ocupa todo el ancho en el grid */
+}
+
+/* Estilos específicos para la página de login (si aplica) */
+.login-card {
+    background-color: var(--psa-white);
+    padding: 60px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    width: 100%;
+    max-width: 650px;
+    margin: 80px auto; /* Centrar verticalmente */
+}
+
+.psa-shield {
+    width: 100px;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+.login-card h2 {
+    color: var(--psa-blue-dark);
+    margin-bottom: 30px;
+    font-size: 1.8em;
+}
+
+.login-card .form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.login-card .btn-primary {
+    width: 100%;
+    padding: 12px;
+    font-size: 1.1em;
+}
+
+.error-message {
+    color: #d9534f; /* Rojo para mensajes de error */
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+/* Estilos para Personal de Rampa (dinámico) */
+.ramp-personnel-container {
+    margin-top: 20px;
+    border-top: 1px dashed var(--border-color);
+    padding-top: 20px;
+}
+
+.ramp-personnel-row {
+    display: grid;
+    /* Ajuste de columnas:
+       - Nombre, Apellido, DNI son más compactos (minmax(120px, 1fr))
+       - Función tiene más espacio (minmax(250px, 2fr))
+    */
+    grid-template-columns: repeat(3, minmax(120px, 1fr)) minmax(250px, 2fr);
+    gap: 15px;
+    margin-bottom: 25px;
+    padding: 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 5px;
+    background-color: #fcfcfc;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    position: relative; /* Para posicionar el botón de eliminar */
+}
+
+.ramp-personnel-row:last-of-type {
+    margin-bottom: 0;
+}
+
+.ramp-personnel-row .form-group {
+    margin-bottom: 0; /* Anula el margin-bottom predeterminado */
+}
+
+.function-checkboxes {
+    /* Ocupa la última columna definida en grid-template-columns del padre */
+    /* Con el rediseño, la columna de funciones es la tercera */
+    grid-column: 3;
+    display: flex; /* Usamos flexbox para alinear los checkboxes horizontalmente */
+    flex-wrap: nowrap; /* Mantener los checkboxes en una sola línea */
+    gap: 10px 15px; /* Espacio entre checkboxes */
+    align-items: center;
+    padding-left: 10px; /* Separación visual para los checkboxes */
+    border-left: 1px solid #eee; /* Línea separadora visual */
+}
+
+.function-checkboxes label {
+    font-weight: normal; /* Labels de checkbox no tan negritas */
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    white-space: nowrap; /* Evita que el texto de la función se divida en múltiples líneas */
+}
+
+.function-checkboxes input[type="checkbox"] {
+    margin-right: 5px;
+    transform: scale(1.1); /* Hacer los checkboxes un poco más grandes */
+}
+
+.btn-add-row {
+    background-color: var(--psa-blue-medium);
+    color: var(--psa-white);
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.95em;
+    margin-top: 10px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-add-row:hover {
+    background-color: #004494;
+}
+
+.remove-personnel-row {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-size: 0.8em;
+    position: absolute; /* Posicionamiento absoluto para el botón de eliminar */
+    top: 5px;
+    right: 5px;
+    z-index: 10; /* Asegura que esté por encima de otros elementos */
+}
+
+.remove-personnel-row:hover {
+    background-color: #c82333;
+}
+
+/* Botón de eliminar para el personal de seguridad: reutiliza el mismo estilo que el de rampa */
+.remove-security-row {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-size: 0.8em;
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    z-index: 10;
+}
+
+.remove-security-row:hover {
+    background-color: #c82333;
+}
+
+.security-personnel-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px dashed #e0e0e0;
+    position: relative; /* Para posicionar el botón de eliminar */
+}
+
+.security-personnel-row:last-of-type {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.form-actions {
+    margin-top: 40px;
+    text-align: center;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+/* Notas de sección */
+.section-note {
+    font-size: 0.9em;
+    color: #666;
+    margin-bottom: 15px;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-left: 3px solid var(--psa-blue-medium);
+}
+
+/* Responsividad */
+@media (max-width: 992px) {
+    .ramp-personnel-row {
+        /* En pantallas medianas, apila Nombre/Apellido/DNI y luego las funciones */
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); /* 3 columnas principales */
+    }
+    .function-checkboxes {
+        grid-column: 1 / -1; /* Ocupa todo el ancho en esta resolución */
+        border-left: none; /* Quitar la línea divisoria vertical */
+        border-top: 1px dashed #eee; /* Añadir una línea divisoria horizontal */
+        padding-top: 10px;
+        margin-top: 10px;
+        padding-left: 0;
+        justify-content: flex-start; /* Alinea los checkboxes al inicio en pantallas medianas */
+    }
+}
+
+
+@media (max-width: 768px) {
+    .container, .header-content {
+        margin: 20px auto;
+        padding: 15px;
+    }
+
+    .main-header h1 {
+        font-size: 1.8em;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr; /* Una columna en pantallas pequeñas */
+    }
+
+    .ramp-personnel-row {
+        grid-template-columns: 1fr; /* Una columna en pantallas muy pequeñas */
+    }
+
+    .function-checkboxes {
+        flex-direction: column; /* Apilar checkboxes en pantallas pequeñas */
+        align-items: flex-start;
+        gap: 10px;
+        justify-content: flex-start;
+    }
+
+    .login-card {
+        margin: 40px auto;
+        padding: 30px;
+    }
+
+    .remove-personnel-row {
+        position: static; /* Vuelve a flujo normal en móvil */
+        margin-top: 10px;
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-header h1 {
+        font-size: 1.5em;
+    }
+    .header-psa-shield {
+        height: 45px;
+    }
+    .form-section h2 {
+        font-size: 1.3em;
+    }
+    .btn-primary {
+        padding: 10px 20px;
+        font-size: 0.9em;
+    }
+    .login-card h2 {
+        font-size: 1.5em;
+    }
+}

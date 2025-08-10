@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PSA - Planilla de Control de Vuelo</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="psa-shield.png" type="image/png">
+
+    <!-- Manifest PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#002b5c">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-content">
+            <!-- Utilizar la imagen del escudo desde la raíz del proyecto -->
+            <img src="psa-shield.png" alt="Escudo PSA" class="header-psa-shield">
+            <h1>PLANILLA DE CONTROL DE VUELO</h1>
+        </div>
+    </header>
+
+    <div class="container form-container">
+        <form id="flightControlForm">
+            <!-- Sección de identificación de la planilla -->
+            <section class="form-section">
+                <h2>Identificación de la Planilla</h2>
+                <div class="form-group">
+                    <label for="numeroPlanilla">N° de Planilla:</label>
+                    <input type="text" id="numeroPlanilla" name="numeroPlanilla">
+                </div>
+            </section>
+            <section class="form-section">
+                <h2>Datos del Control PSA</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="controlDate">Fecha del Control:</label>
+                        <input type="date" id="controlDate" name="controlDate">
+                    </div>
+                    <div class="form-group">
+                        <label for="psaResponsible">Responsable PSA:</label>
+                        <input type="text" id="psaResponsible" name="psaResponsible" list="psaResponsibleList">
+                    </div>
+                    <div class="form-group">
+                        <label for="startTime">Hora de inicio:</label>
+                        <input type="time" id="startTime" name="startTime">
+                    </div>
+                    <div class="form-group">
+                        <label for="endTime">Hora de finalización:</label>
+                        <input type="time" id="endTime" name="endTime">
+                    </div>
+                    <div class="form-group">
+                        <label for="psaPersonnelQty">Cantidad de Personal PSA abocado:</label>
+                        <input type="number" id="psaPersonnelQty" name="psaPersonnelQty">
+                    </div>
+                    <div class="form-group">
+                        <label for="cctvSupport">Apoyo de CCTV:</label>
+                        <select id="cctvSupport" name="cctvSupport">
+                            <option value="">Seleccionar</option>
+                            <option value="SI">SI</option>
+                            <option value="NO">NO</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <section class="form-section">
+                <h2>Datos del Vuelo</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="airline">Compañía Aérea:</label>
+                        <input type="text" id="airline" name="airline" list="airlineList">
+                    </div>
+                    <div class="form-group">
+                        <label for="flightNumber">N° de Vuelo:</label>
+                        <input type="text" id="flightNumber" name="flightNumber">
+                    </div>
+                    <div class="form-group">
+                        <label for="aircraftRegistration">Matricula de la Aeronave:</label>
+                        <input type="text" id="aircraftRegistration" name="aircraftRegistration">
+                    </div>
+                    <div class="form-group">
+                        <label for="platformPosition">N° de Posición en la Plataforma:</label>
+                        <input type="text" id="platformPosition" name="platformPosition">
+                    </div>
+                    <div class="form-group">
+                        <label for="origin">Origen:</label>
+                        <input type="text" id="origin" name="origin" list="originList">
+                    </div>
+                    <div class="form-group">
+                        <label for="destination">Destino:</label>
+                        <input type="text" id="destination" name="destination" list="destinationList">
+                    </div>
+                    <div class="form-group">
+                        <label for="flightType">Tipo de vuelo:</label>
+                        <select id="flightType" name="flightType">
+                            <option value="">Seleccionar</option>
+                            <option value="Arribo">Arribo</option>
+                            <option value="Partida">Partida</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="flightSchedule">Horario de Arribo o Partida:</label>
+                        <input type="time" id="flightSchedule" name="flightSchedule">
+                    </div>
+                </div>
+            </section>
+
+            <section class="form-section">
+                <h2>Datos del Personal de Rampa:</h2>
+                <p class="section-note">(1) Consignar el nombre de la Empresa – Marcar la opción que corresponde: Sup: Supervisor Bod: Bodega Cint: Cintero Tra: Tractorista Otr: Otros</p>
+                <div id="rampPersonnel" class="ramp-personnel-container">
+                    </div>
+                <button type="button" id="addPersonnelRow" class="btn-add-row">Agregar Persona</button>
+            </section>
+
+            <section class="form-section">
+                <h2>Datos del Personal de Seguridad</h2>
+                <div id="securityPersonnel" class="security-personnel-container"></div>
+                <button type="button" id="addSecurityPersonnelRow" class="btn-add-row">Agregar Persona</button>
+            </section>
+
+            <section class="form-section">
+                <h2>Novedades sobre los equipajes/cargas despachadas.</h2>
+                <div class="form-group full-width">
+                    <textarea id="luggageNotes" name="luggageNotes" rows="5"></textarea>
+                </div>
+            </section>
+
+            <section class="form-section">
+                <h2>Otras Novedades</h2>
+                <div class="form-group full-width">
+                    <textarea id="otherNotes" name="otherNotes" rows="7"></textarea>
+                </div>
+            </section>
+
+            <section class="form-section">
+                <h2>Datos del Responsable PSA</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="psaResponsibleSignature">Firma:</label>
+                        <input type="text" id="psaResponsibleSignature" name="psaResponsibleSignature">
+                    </div>
+                    <div class="form-group">
+                        <label for="psaResponsibleClarification">Aclaración:</label>
+                        <input type="text" id="psaResponsibleClarification" name="psaResponsibleClarification">
+                    </div>
+                    <div class="form-group">
+                        <label for="psaResponsibleLegajo">N° Legajo:</label>
+                        <input type="text" id="psaResponsibleLegajo" name="psaResponsibleLegajo">
+                    </div>
+                </div>
+            </section>
+
+            <div class="form-actions">
+                <button type="button" id="savePdfBtn" class="btn-primary">Guardar en PDF</button>
+                <button type="button" id="exportExcelBtn" class="btn-primary">Exportar a Excel</button>
+                <button type="button" id="clearFormBtn" class="btn-primary">Limpiar Formulario</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Cargar librerías desde el directorio raíz -->
+   <script src="jspdf.umd.min.js"></script>
+    <script src="xlsx.full.min.js"></script>
+    <script src="FileSaver.min.js"></script>
+    <script src="jsformulario.js"></script>
+    <script src="autocomplete_local.js"></script>
+    <!-- Cargar la lógica del formulario -->
+    <script src="jsformulario.js"></script>
+    <!-- Script para autocompletar campos de Responsable PSA, Compañía Aérea, Origen y Destino -->
+    <script src="autocomplete_local.js"></script>
+    <script>
+    if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("sw.js")
+        .then(() => console.log("✅ Service Worker registrado"))
+        .catch(err => console.error("❌ Error al registrar SW:", err));
+    }
+    </script>
+</body>
+</html>

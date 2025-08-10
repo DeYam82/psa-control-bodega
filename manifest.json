@@ -1,0 +1,21 @@
+{
+  "name": "PSA - Planilla de Control de Vuelo",
+  "short_name": "Control Vuelo",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#002b5c",
+  "icons": [
+    {
+      "src": "psa-shield.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "psa-shield.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
+
